@@ -10,17 +10,17 @@ ros: ROS 2 Jazzy (RoboStack via pixi)
 upstream_docker: none usable (isaac.docker/ needs licensed Isaac Sim, not used)
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_demo.bash, docker/demo/rate_limited_sim.py, docker/demo/sync_demo.py
 base_image: ghcr.io/prefix-dev/pixi:0.59.0-noble
-gpu_required: no
+gpu_required: "no"
 data: none (bundled moonbot_zero URDF, simulated joints)
 demo: pytest suite + headless 4-limb moonbot_zero (lvl1+lvl2, simu mode) with a velocity-limited joint sim where leg 3 is 3x slower; JointSyncer unsafe/asap/lerp comparison of limb sync and tracking error, IkSyncer stance + 12-point circle
 run_command: docker build -f docker/Dockerfile.demo -t osrr/2lian__motion-stack:demo . && docker run --rm --name osrr_motionstack -e ROS_DOMAIN_ID=119 osrr/2lian__motion-stack:demo
 result: success
-result_detail: pytest 89 passed; slow-limb sim: lerp (hypersphere clamp) sync spread 0.098 and tracking err 0.087 rad (=interp. delta) vs unsafe spread 0.60 / err 0.80 rad and asap spread 0.58, same total time ~3.4 s; IK stance+circle all 4 legs, waypoint err 2.0 mm
+result_detail: "pytest 89 passed; slow-limb sim: lerp (hypersphere clamp) sync spread 0.098 and tracking err 0.087 rad (=interp. delta) vs unsafe spread 0.60 / err 0.80 rad and asap spread 0.58, same total time ~3.4 s; IK stance+circle all 4 legs, waypoint err 2.0 mm"
 fixes: pixi install hit "No file descriptors available (os error 24)" -> raise ulimit -n to hard limit and --concurrent-downloads 8 in Dockerfile; mini_sim teleports position commands so sync is untestable -> added rate-limited joint sim with one slow leg
 image_size: 4.26 GB
 build_minutes: 4
 work_minutes: 45
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
