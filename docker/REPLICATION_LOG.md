@@ -96,7 +96,8 @@ waypoint on all four legs within the 2 mm on-target delta.
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2025/repos/2lian__Motion-Stack
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/2lian__Motion-Stack.git
+cd 2lian__Motion-Stack
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/2lian__motion-stack:demo .
 docker run --rm --name osrr_motionstack -e ROS_DOMAIN_ID=119 osrr/2lian__motion-stack:demo
 # variants: -e SLOW_LEG=1 -e SLOW_FACTOR=0.2 -e INTERP_DELTA=0.05
