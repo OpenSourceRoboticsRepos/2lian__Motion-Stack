@@ -62,3 +62,10 @@ docker run --rm --name osrr_motionstack -e ROS_DOMAIN_ID=119 osrr/2lian__motion-
 ```
 Env knobs: `SLOW_LEG` (default 3), `SLOW_FACTOR` (0.3333), `INTERP_DELTA` (rad, default 5 deg).
 `isaac.docker/` needs Isaac Sim and is not used.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/2lian__motion-stack:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/2lian__motion-stack:demo osrr/2lian__motion-stack:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
